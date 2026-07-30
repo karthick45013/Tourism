@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Explore The Unknown</title>
+    <meta name="description" content="Sign in to continue planning and access your saved trips.">
+    <link rel="icon" type="image/svg+xml" href="images/logo-explore-the-unknown.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo-explore-the-unknown.svg" alt="Explore The Unknown logo">
+            <span>Explore The Unknown</span>
+        </div>
+        <nav>
+            <a href="signin.html" class="active">SIGN IN</a>
+            <a href="signup.html">SIGN UP</a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container content-page auth-compact-page">
+        <section class="page-header auth-page-header">
+            <h1>Sign In</h1>
+            <p>Welcome back. Continue your journey and access saved plans.</p>
+        </section>
+
+        <section class="auth-compact-wrap">
+            <article class="info-card contact-form-card auth-form-card auth-compact-card">
+                <form id="login-form" class="contact-form auth-form">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                    <label for="login-password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" data-target="login-password" aria-label="Show password">Show</button>
+                    </div>
+
+                    <label class="auth-checkbox">
+                        <input type="checkbox" id="login-remember-me" name="remember-me" checked>
+                        <span>Remember me on this device</span>
+                    </label>
+
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+
+                <div id="google-auth-wrap" class="google-auth-wrap is-hidden">
+                    <p class="google-auth-divider">or continue with</p>
+                    <div id="google-signin-button"></div>
+                    <p id="google-auth-status" class="rate-display auth-status" role="status" aria-live="polite"></p>
+                </div>
+                <p id="google-auth-unavailable" class="auth-hint is-hidden"></p>
+                <p id="login-status" class="rate-display auth-status" role="status" aria-live="polite"></p>
+
+                <div class="auth-compact-links">
+                    <a href="signup.html">Create new account</a>
+                    <a href="index.html">Back to Home</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <div class="social-links">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                <a href="https://x.com/exploreunknown4" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+                <a href="https://www.instagram.com/exploretheunknown4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="signin.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

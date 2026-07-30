@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Explore The Unknown</title>
+    <meta name="description" content="Admin dashboard for login, signup, and signin monitoring.">
+    <link rel="icon" type="image/svg+xml" href="images/logo-explore-the-unknown.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <main id="main-content" class="admin-shell">
+        <section id="admin-login-screen" class="admin-login-screen">
+            <article class="admin-login-card">
+                <h1>Admin Login</h1>
+                <form id="admin-pin-form" class="admin-login-form">
+                    <label for="admin-pin-input">PIN</label>
+                    <input type="password" id="admin-pin-input" placeholder="Enter admin PIN" required>
+                    <button type="submit" class="admin-primary-btn">Sign In</button>
+                </form>
+                <p id="admin-pin-status" class="admin-inline-status" role="status" aria-live="polite"></p>
+            </article>
+        </section>
+
+        <section id="admin-dashboard" class="admin-dashboard is-hidden">
+            <div class="admin-top-controls">
+                <nav class="admin-tab-switch" aria-label="Admin sections">
+                    <button type="button" class="admin-tab-btn is-active" data-tab-target="admin-login-tab">Admin Login</button>
+                    <button type="button" class="admin-tab-btn" data-tab-target="signup-tab">Sign Up</button>
+                    <button type="button" class="admin-tab-btn" data-tab-target="signin-tab">Sign In</button>
+                </nav>
+                <button type="button" id="admin-logout-btn" class="admin-logout-btn">Logout</button>
+            </div>
+
+            <h2 class="admin-main-title">Admin Dashboard</h2>
+
+            <section id="admin-login-tab" class="admin-tab-panel">
+                <article class="admin-data-card">
+                    <h3>Admin Login Data</h3>
+                    <div class="admin-login-data-grid">
+                        <p><strong>Email:</strong> <span id="admin-email-value">-</span></p>
+                        <p><strong>Password:</strong> ********</p>
+                        <p><strong>Created:</strong> <span id="admin-created-value">-</span></p>
+                        <p><strong>Last Admin Login:</strong> <span id="admin-last-login-value">-</span></p>
+                    </div>
+                </article>
+            </section>
+
+            <section id="signup-tab" class="admin-tab-panel is-hidden">
+                <h3 class="admin-section-title">Sign Up Data</h3>
+                <div class="admin-table-wrap">
+                    <table class="admin-modern-table" id="admin-signup-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Password</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="signin-tab" class="admin-tab-panel is-hidden">
+                <h3 class="admin-section-title">Sign In Data</h3>
+                <div class="admin-table-wrap">
+                    <table class="admin-modern-table" id="admin-signin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Password</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

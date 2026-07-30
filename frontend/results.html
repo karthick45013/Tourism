@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Results | Explore The Unknown</title>
+    <meta name="description" content="Review your final trip plan with budget estimates, itinerary details, and practical travel information.">
+    <meta property="og:title" content="Trip Results | Explore The Unknown">
+    <meta property="og:description" content="Review your final trip plan with budget estimates, itinerary details, and practical travel information.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:3000/results.html">
+    <meta property="og:image" content="http://localhost:3000/images/logo-explore-the-unknown.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trip Results | Explore The Unknown">
+    <meta name="twitter:description" content="Review your final trip plan with budget estimates, itinerary details, and practical travel information.">
+    <meta name="twitter:image" content="http://localhost:3000/images/logo-explore-the-unknown.svg">
+    <link rel="icon" type="image/svg+xml" href="images/logo-explore-the-unknown.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="results-page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo-explore-the-unknown.svg" alt="Explore The Unknown logo">
+            <span>Explore The Unknown</span>
+        </div>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="destinations.html">DESTINATIONS</a>
+            <a href="activities.html">ACTIVITIES</a>
+            <a href="travel-guides.html">TRAVEL GUIDES</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="signin.html">SIGN IN</a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container results-container">
+        <h1 id="trip-header">Your Custom Trip Plan</h1>
+
+        <section id="main-banner" class="results-banner">
+            <div class="results-banner-content">
+                <h2 id="banner-title">Your Destination</h2>
+                <p id="banner-subtitle">Trip highlights and insights</p>
+            </div>
+        </section>
+
+        <div class="results-summary">
+            <div class="info-card budget-card">
+                <h2>Lowest Budget Estimate</h2>
+                <p id="budget-output" class="budget-amount">$00.00</p>
+                <p id="travelers-output" class="traveler-count"></p>
+                <p id="season-output" class="traveler-count"></p>
+                <p id="flight-output" class="traveler-count"></p>
+                <p id="land-output" class="traveler-count"></p>
+            </div>
+
+            <div class="info-card requirements-card">
+                <h2>Travel Requirements</h2>
+                <div><strong>Visa:</strong> <span id="visa-output">N/A</span></div>
+                <div><strong>Local Food:</strong> <ul id="food-output" class="plain-list">N/A</ul></div>
+                <div><strong>Stay Info:</strong> <span id="stay-output">N/A</span></div>
+            </div>
+
+            <div class="info-card cost-breakdown-card">
+                <h2>Cost Breakdown</h2>
+                <ul id="cost-breakdown-list" class="cost-breakdown-list">
+                    <li><span>Flights (Round Trip)</span><strong id="cost-flight">-</strong></li>
+                    <li><span>Stay</span><strong id="cost-stay">-</strong></li>
+                    <li><span>Food</span><strong id="cost-food">-</strong></li>
+                    <li><span>Local Transport</span><strong id="cost-transport">-</strong></li>
+                    <li><span>Activities</span><strong id="cost-activities">-</strong></li>
+                    <li class="cost-breakdown-total"><span>Total</span><strong id="cost-total">-</strong></li>
+                </ul>
+            </div>
+        </div>
+        
+        <section class="currency-converter-section info-card">
+            <h2>Currency Converter</h2>
+            <p>Convert your local money to the destination currency (<span id="destination-currency-code">...</span>)</p>
+            <div class="converter-box">
+                <div class="input-group">
+                    <label for="source-currency-select">I Have:</label>
+                    <select id="source-currency-select">
+                        <option value="USD" data-rate="1">USD (US Dollar)</option>
+                        <option value="EUR" data-rate="1.08">EUR (Euro)</option>
+                        <option value="INR" data-rate="0.012">INR (Indian Rupee)</option>
+                        </select>
+                    <input type="number" id="source-amount" value="100" min="0">
+                </div>
+
+                <i class="fas fa-arrow-right exchange-icon"></i>
+
+                <div class="input-group">
+                    <label for="target-amount">I Get (<span id="target-currency-label">...</span>):</label>
+                    <input type="number" id="target-amount" disabled>
+                </div>
+            </div>
+            <p id="conversion-rate-display" class="rate-display"></p>
+        </section>
+
+        <section class="results-summary">
+            <section class="info-card transport-card">
+                <h2>Local Transport Guide</h2>
+                <ul id="transport-list"></ul>
+            </section>
+        </section>
+
+        <section class="itinerary-section">
+            <h2>Day-Wise Itinerary</h2>
+            <ul id="itinerary-list" class="itinerary-list">
+                </ul>
+        </section>
+
+        
+
+        <section class="info-card share-save-section">
+            <h2>Save and Share</h2>
+            <div class="share-save-actions">
+                <button type="button" id="save-trip-btn" class="btn-primary">Save Trip</button>
+                <button type="button" id="share-trip-btn" class="btn-primary">Share Trip</button>
+                <button type="button" id="copy-link-btn" class="btn-primary">Copy Link</button>
+                <button type="button" id="whatsapp-share-btn" class="btn-primary">WhatsApp</button>
+                <button type="button" id="export-pdf-btn" class="btn-primary">Export PDF</button>
+            </div>
+            <p id="share-status" class="rate-display"></p>
+            <h3>Saved Trips</h3>
+            <ul id="saved-trips-list"></ul>
+        </section>
+
+        <section id="cultural-details-section" class="info-card cultural-details-section is-hidden">
+            <h2 id="cultural-title">Cultural and Historical Overview</h2>
+            <p id="cultural-summary"></p>
+        </section>
+
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <div class="social-links">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                <a href="https://x.com/exploreunknown4" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+                <a href="https://www.instagram.com/exploretheunknown4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script> 
+    <script src="results.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

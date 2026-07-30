@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Explore The Unknown logo">
+  <defs>
+    <linearGradient id="etuBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="etuAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="10" y="10" width="160" height="160" rx="40" fill="url(#etuBg)"/>
+
+  <!-- globe -->
+  <circle cx="90" cy="82" r="39" fill="none" stroke="url(#etuAccent)" stroke-width="5"/>
+  <ellipse cx="90" cy="82" rx="22" ry="39" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>
+  <path d="M51 82h78M58 66h64M58 98h64" stroke="rgba(255,255,255,0.7)" stroke-width="3" fill="none"/>
+
+  <!-- compass needle -->
+  <path d="M90 50l7 16-7 5-7-5z" fill="#ffffff"/>
+  <path d="M90 114l-7-16 7-5 7 5z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- route and destination pin -->
+  <path d="M43 117c17 11 33 10 47 1 11-8 23-9 38-1" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 7" opacity="0.9"/>
+  <path d="M132 112c0 8-7 14-14 14-8 0-14-6-14-14 0-8 6-14 14-14 7 0 14 6 14 14z" fill="#ffffff"/>
+  <circle cx="118" cy="112" r="5" fill="#0f766e"/>
+
+  <text x="90" y="156" text-anchor="middle" font-family="Space Grotesk, Manrope, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="2" fill="#ffffff">ETU</text>
+</svg>

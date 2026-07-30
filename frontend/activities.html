@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Activities | Explore The Unknown</title>
+    <meta name="description" content="Select your travel interest like culture, adventure, or food to personalize your itinerary.">
+    <meta property="og:title" content="Select Activities | Explore The Unknown">
+    <meta property="og:description" content="Select your travel interest like culture, adventure, or food to personalize your itinerary.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:3000/activities.html">
+    <meta property="og:image" content="http://localhost:3000/images/logo-explore-the-unknown.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Select Activities | Explore The Unknown">
+    <meta name="twitter:description" content="Select your travel interest like culture, adventure, or food to personalize your itinerary.">
+    <meta name="twitter:image" content="http://localhost:3000/images/logo-explore-the-unknown.svg">
+    <link rel="icon" type="image/svg+xml" href="images/logo-explore-the-unknown.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="activities-page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo-explore-the-unknown.svg" alt="Explore The Unknown logo">
+            <span>Explore The Unknown</span>
+        </div>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="destinations.html">DESTINATIONS</a>
+            <a href="activities.html" class="active">ACTIVITIES</a>
+            <a href="travel-guides.html">TRAVEL GUIDES</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="signin.html">SIGN IN</a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container activity-container">
+        
+        <div id="destination-banner" class="destination-image-banner">
+            <div class="banner-content">
+                <h1 id="banner-title"></h1>
+                <p id="banner-subtitle"></p>
+            </div>
+        </div>
+        
+        <h1 id="activity-header">Select Your Interest!</h1>
+        
+        <p class="intro-text">You are planning a trip to <strong id="trip-summary">...</strong>. Now, select your primary interest to customize your itinerary and generate your final trip plan.</p>
+
+        <div class="activity-grid">
+            
+            <div class="activity-card" data-activity="culture">
+                <i class="fas fa-landmark fa-3x"></i>
+                <h3>Culture & History</h3>
+                <p>Visit museums, historical sites, and local landmarks.</p>
+                <button type="button" class="select-activity-btn">Select</button>
+            </div>
+
+            <div class="activity-card" data-activity="adventure">
+                <i class="fas fa-mountain fa-3x"></i>
+                <h3>Adventure & Nature</h3>
+                <p>Hiking, exploration, and outdoor excursions.</p>
+                <button type="button" class="select-activity-btn">Select</button>
+            </div>
+
+            <div class="activity-card" data-activity="food">
+                <i class="fas fa-utensils fa-3x"></i>
+                <h3>Food & Dining</h3>
+                <p>Culinary tours, cooking classes, and local eats.</p>
+                <button type="button" class="select-activity-btn">Select</button>
+            </div>
+            
+        </div>
+
+        <section id="activity-preview" class="activity-preview is-hidden">
+            <h2 id="preview-title">Trip Details</h2>
+            <p id="preview-location"></p>
+            <p id="preview-topic-details"></p>
+            <h3 id="preview-itinerary-title">Recommended Plan</h3>
+            <ul id="preview-itinerary"></ul>
+            <button type="button" id="view-final-plan-btn" class="btn-primary">View Final Plan</button>
+        </section>
+        
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <div class="social-links">
+        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            <a href="https://x.com/exploreunknown4" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <i class="fab fa-youtube" aria-hidden="true"></i>
+            <a href="https://www.instagram.com/exploretheunknown4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>     
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+    <script src="activities-page.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
