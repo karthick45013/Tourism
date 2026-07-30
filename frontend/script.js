@@ -161,7 +161,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---------------------------------------------
     // Scroll Reveal Animations
     // ---------------------------------------------
-    const revealTargets = document.querySelectorAll('.card, .activity-card, .info-card, .stat-card, .itinerary-section, .activity-preview');
+    const revealTargets = document.querySelectorAll(
+        '.hero-content, .hero-badges span, .card, .activity-card, .info-card, .stat-card, .itinerary-section, .activity-preview, .planning-form, .results-banner-content, .page-header, .destination-image-banner'
+    );
     revealTargets.forEach((el, index) => {
         el.classList.add('reveal');
         el.style.setProperty('--reveal-delay', `${Math.min(index * 55, 420)}ms`);
@@ -312,7 +314,7 @@ function updateSignInRedirect(linkEl) {
 }
 
 function initInteractiveUX() {
-    const interactiveCards = document.querySelectorAll('.card, .activity-card, .info-card, .timeline-day-card, .stat-card');
+    const interactiveCards = document.querySelectorAll('.card, .activity-card, .info-card, .timeline-day-card, .stat-card, .results-banner, .destination-image-banner');
     const interactiveButtons = document.querySelectorAll('.btn-primary, .btn-secondary, .select-activity-btn, .chat-btn');
     const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
@@ -345,6 +347,11 @@ function initInteractiveUX() {
             button.classList.add('is-pressed');
             window.setTimeout(() => button.classList.remove('is-pressed'), 180);
         });
+    });
+
+    const floatingSurfaces = document.querySelectorAll('.hero-badges span, .stat-card, .info-card');
+    floatingSurfaces.forEach((surface, index) => {
+        surface.style.setProperty('--float-delay', `${index * 0.12}s`);
     });
 }
 
