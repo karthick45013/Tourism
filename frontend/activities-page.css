@@ -22,6 +22,7 @@
     text-align: center;
     color: white;
     overflow: hidden;
+    animation: banner-rise 0.9s ease both;
 }
 
 .destination-image-banner::before {
@@ -60,12 +61,14 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(15, 118, 110, 0.12);
-    transition: transform 0.24s ease, box-shadow 0.24s ease;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    animation: card-float 7.5s ease-in-out infinite;
 }
 
 .activity-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
+    border-color: rgba(15, 118, 110, 0.22);
 }
 
 .activity-card i {
@@ -97,11 +100,43 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(31, 42, 45, 0.08);
+    animation: panel-rise 0.8s ease both;
 }
 
 @media (max-width: 1024px) {
     .activity-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@keyframes banner-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes panel-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes card-float {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-5px);
     }
 }
 

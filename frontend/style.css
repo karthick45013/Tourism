@@ -38,6 +38,20 @@ body {
     color: var(--text);
     line-height: 1.65;
     min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.08), transparent 18%),
+        radial-gradient(circle at 80% 30%, rgba(15, 118, 110, 0.08), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.06), transparent 22%);
+    animation: ambient-drift 18s ease-in-out infinite alternate;
+    z-index: -1;
 }
 
 .skip-link {
@@ -265,6 +279,7 @@ select:focus-visible {
         url('images/hero-jungle.jpg') center/cover no-repeat;
     overflow: hidden;
     padding: 100px 24px 130px;
+    isolation: isolate;
 }
 
 .hero-section::before {
@@ -285,6 +300,16 @@ select:focus-visible {
     height: 96px;
     background: var(--bg);
     border-radius: 100% 100% 0 0;
+    animation: wave-breathe 9s ease-in-out infinite alternate;
+}
+
+.hero-section::before,
+.hero-section::after {
+    will-change: transform;
+}
+
+.hero-section::after {
+    box-shadow: 0 -10px 30px rgba(8, 25, 27, 0.08);
 }
 
 .hero-content {
@@ -323,6 +348,8 @@ select:focus-visible {
     font-weight: 600;
     background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(255, 255, 255, 0.28);
+    animation: float-soft 6.5s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
 }
 
 .hero-section .btn-primary {
@@ -341,7 +368,7 @@ select:focus-visible {
     font-family: 'Manrope', sans-serif;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, filter 0.22s ease;
 }
 
 .ux-pressable {
@@ -365,6 +392,7 @@ select:focus-visible {
 .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 28px rgba(249, 115, 22, 0.36);
+    filter: saturate(1.08);
 }
 
 .btn-secondary {
@@ -397,6 +425,8 @@ select:focus-visible {
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(15, 118, 110, 0.14);
     padding: 18px;
+    animation: float-soft 7s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
 }
 
 .stat-card h3 {
@@ -440,6 +470,7 @@ main.container {
     overflow: hidden;
     border: 1px solid rgba(31, 42, 45, 0.08);
     transform: translateY(0);
+    transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
 }
 
 .card:hover {
@@ -492,6 +523,7 @@ main.container {
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(31, 42, 45, 0.08);
+    transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
 }
 
 .planning-form input,
@@ -537,6 +569,32 @@ main.container {
 
 .ux-tilt-card.is-hovering::after {
     opacity: 1;
+}
+
+.card:hover,
+.activity-card:hover,
+.info-card:hover,
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.page-header,
+.planning-form,
+.activity-preview,
+.results-banner-content {
+    animation: fade-up 0.8s ease both;
+}
+
+.destination-image-banner::after,
+.results-banner::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -15% -20%;
+    height: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: rotate(-6deg);
+    animation: shimmer-sweep 9s linear infinite;
+    pointer-events: none;
 }
 
 
@@ -1238,6 +1296,50 @@ footer {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes float-soft {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes shimmer-sweep {
+    0% {
+        transform: translateX(-12%) rotate(-6deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateX(12%) rotate(-6deg);
+        opacity: 0;
+    }
+}
+
+@keyframes ambient-drift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(0, -10px, 0) scale(1.02);
+    }
+}
+
+@keyframes wave-breathe {
+    from {
+        transform: scaleY(1);
+    }
+    to {
+        transform: scaleY(1.06);
     }
 }
 
